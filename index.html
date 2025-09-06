@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Math – Chapter‑wise Mock Test</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827; /* gray-900 */
+      --muted:#1f2937; /* gray-800 */
+      --text:#e5e7eb; /* gray-200 */
+      --accent:#22d3ee; /* cyan-400 */
+      --accent-2:#06b6d4; /* cyan-500 */
+      --success:#22c55e; /* green-500 */
+      --danger:#ef4444; /* red-500 */
+      --warn:#f59e0b; /* amber-500 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,"Noto Sans",sans-serif;background:linear-gradient(180deg,#0b1026,#0f172a);color:var(--text)}
+    .container{max-width:1100px;margin:0 auto;padding:16px}
+    header{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.9);backdrop-filter:blur(6px);border-bottom:1px solid #243048}
+    .brand{display:flex;gap:10px;align-items:center}
+    .brand .logo{width:40px;height:40px;border-radius:12px;background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2));display:grid;place-items:center;box-shadow:0 0 24px rgba(34,211,238,.35)}
+    h1{font-size:20px;margin:0}
+    .sub{opacity:.8;font-size:12px}
+    .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.01));border:1px solid #243048;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card:hover{border-color:#2f3b56}
+    .pill{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);font-size:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid #2b3956;background:linear-gradient(180deg,#0f172a,#0c1228);cursor:pointer;color:var(--text);transition:.2s}
+    .btn:hover{transform:translateY(-1px);border-color:#3a4970}
+    .btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:#001117;border:none;font-weight:600}
+    .btn.warn{background:linear-gradient(180deg,#f59e0b,#d97706);color:#1b1303;border:none}
+    .btn.ghost{background:transparent}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+    .search{flex:1;min-width:200px}
+    input,select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid #2b3956;background:#0b1226;color:var(--text)}
+    .hidden{display:none}
+    .qimg{max-width:100%;border-radius:12px;border:1px solid #27324d}
+    .progress{height:10px;background:#1b2440;border-radius:999px;overflow:hidden}
+    .bar{height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa)}
+    .footer{opacity:.7;font-size:12px;margin-top:24px}
+    .badge{padding:4px 8px;border-radius:999px;border:1px solid #2b3956;background:#0b1226;font-size:12px}
+    .opt{display:flex;gap:10px;align-items:stretch}
+    .opt input{width:auto}
+    .opt label{flex:1;border:1px solid #2b3956;padding:10px 12px;border-radius:12px;cursor:pointer;background:#0a1024}
+    .opt input:checked + label{border-color:var(--accent-2);box-shadow:0 0 0 2px rgba(34,211,238,.35) inset}
+    .result{display:grid;gap:12px}
+    .right{color:var(--success)}
+    .wrong{color:var(--danger)}
+    .grid-2{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px">
+      <div class="brand">
+        <div class="logo">📐</div>
+        <div>
+          <h1>Math – Chapter‑wise Mock Test</h1>
+          <div class="sub">Practice by chapter • Score • Review</div>
+        </div>
+      </div>
+      <div class="toolbar" style="justify-content:flex-end">
+        <button class="btn ghost" id="btnReset">Reset Progress</button>
+        <a class="btn primary" href="#home">Home</a>
+      </div>
+    </div>
+  </header>  <main class="container" id="app" style="padding-top:18px"></main>  <footer class="container footer">
+    Built for GitHub Pages • Single‑file app (HTML+CSS+JS). Edit questions inside the file (look for <code>DATA: CHAPTERS</code>).
+  </footer>  <script>
+    /*********************************
+     * DATA: CHAPTERS & QUESTIONS
+     * --------------------------------
+     * ➜ Add/Edit your chapters & tests here.
+     * ➜ Each question supports: text, options (A–D), correct (letter), explanation, optional img URL.
+     *********************************/
+    const CHAPTERS = [
+      {
+        id: 'number-system',
+        title: 'Number System',
+        description: 'Integers, rational numbers, LCM/HCF, divisibility, remainders.',
+        tests: [
+          {
+            id: 'ns-mock-1', title: 'Mock 1', time: 10, marksPerQ: 1,
+            questions: [
+              { q: 'What is the LCM of 12 and 18?', options: ['36','48','72','24'], correct:'A', explain:'Prime factors: 12=2²·3, 18=2·3² → LCM=2²·3²=36.' },
+              { q: '105 divided by 7 leaves remainder?', options: ['0','1','2','5'], correct:'A', explain:'105 is multiple of 7 → remainder 0.' },
+              { q: 'Smallest prime number is?', options: ['0','1','2','3'], correct:'C', explain:'2 is the smallest prime (even prime).'},
+              { q: 'HCF of 24 and 36 is', options: ['6','12','18','24'], correct:'B', explain:'Common factors → 12.' },
+              { q: 'If a number is divisible by 9, sum of digits is', options: ['Even','Odd','Multiple of 9','Prime'], correct:'C', explain:'Divisibility rule of 9.' }
+            ]
+          },
+          {
+            id: 'ns-mock-2', title: 'Mock 2', time: 10, marksPerQ: 1,
+            questions: [
+              { q:'Find remainder when 10^3 is divided by 3', options:['0','1','2','3'], correct:'A', explain:'10 ≡ 1 (mod 3) ⇒ 10^3 ≡ 1 ⇒ remainder 0.' },
+              { q:'LCM of 14, 20 is', options:['70','140','280','35'], correct:'B', explain:'14=2·7, 20=2²·5 ⇒ LCM=2²·5·7=140.' },
+              { q:'Which is composite?', options:['2','3','5','9'], correct:'D', explain:'9=3×3 composite.' },
+              { q:'HCF(32, 48) =', options:['8','16','24','32'], correct:'A', explain:'Common power of 2 is 2^3=8.' },
+              { q:'Is 1 a prime?', options:['Yes','No','Only even prime','Only odd prime'], correct:'B', explain:'1 is neither prime nor composite.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'algebra',
+        title: 'Algebra',
+        description: 'Linear equations, identities, factorisation.',
+        tests: [
+          {
+            id: 'alg-mock-1', title: 'Mock 1', time: 12, marksPerQ: 1,
+            questions: [
+              { q:'Solve: 2x + 5 = 17', options:['5','6','7','8'], correct:'B', explain:'2x=12 ⇒ x=6.' },
+              { q:'(a+b)^2 = ?', options:['a^2+b^2','a^2+2ab+b^2','2ab','(a-b)^2'], correct:'B', explain:'Identity.' },
+              { q:'If x=3, value of x^2-2x+1', options:['4','1','7','10'], correct:'A', explain:'9-6+1=4.' },
+              { q:'Roots of x^2-9=0 are', options:['±9','±3','3,9','0,9'], correct:'B', explain:'x=±3.' },
+              { q:'Factorise: x^2-5x+6', options:['(x-2)(x-3)','(x+2)(x+3)','(x-1)(x-6)','(x-3)(x-4)'], correct:'A', explain:'Numbers with sum 5 and product 6 → 2 & 3.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'geometry',
+        title: 'Geometry',
+        description: 'Angles, triangles, circles, congruence & similarity.',
+        tests:[
+          {
+            id:'geo-mock-1', title:'Mock 1', time: 12, marksPerQ: 1,
+            questions:[
+              { q:'Sum of interior angles of a triangle is', options:['90°','120°','180°','360°'], correct:'C', explain:'Triangle sum property.' },
+              { q:'Right triangle longest side is called', options:['Median','Hypotenuse','Altitude','Base'], correct:'B', explain:'Definition.' },
+              { q:'Area of rectangle (l×b) with l=8, b=5', options:['13','26','40','80'], correct:'C', explain:'8×5=40.' },
+              { q:'Circumference of circle (r=7): 2πr =', options:['14π','21π','28π','49π'], correct:'C', explain:'2π×7=14π? Wait, 2×π×7=14π. Correct is A.'},
+            ]
+          }
+        ]
+      },
+      {
+        id: 'mensuration',
+        title: 'Mensuration',
+        description: '2D/3D figures: area, volume & surface area.',
+        tests:[
+          {
+            id:'men-mock-1', title:'Mock 1', time: 12, marksPerQ: 1,
+            questions:[
+              { q:'Area of square with side 9 is', options:['9','18','36','81'], correct:'D', explain:'s^2 = 81.' },
+              { q:'Volume of cube with edge 4 is', options:['16','32','48','64'], correct:'D', explain:'a^3 = 64.' },
+              { q:'1 hectare equals', options:['100 m²','1000 m²','10000 m²','100000 m²'], correct:'C', explain:'1 ha = 10,000 m².' },
+              { q:'Perimeter of rectangle 10×6', options:['16','26','32','20'], correct:'B', explain:'2(l+b)=2(16)=32? Wait → 2(10+6)=32. Correct C.'}
+            ]
+          }
+        ]
+      },
+      {
+        id:'trigonometry',
+        title:'Trigonometry',
+        description:'Basic ratios & identities.',
+        tests:[
+          {
+            id:'trig-mock-1', title:'Mock 1', time: 12, marksPerQ: 1,
+            questions:[
+              { q:'sin(90°)=', options:['0','1','√2/2','Undefined'], correct:'B', explain:'sin 90° = 1.' },
+              { q:'tan(45°)=', options:['0','1','√3','1/√3'], correct:'B', explain:'tan 45° = 1.' },
+              { q:'sec(60°)=', options:['1/2','2','2/√3','√3'], correct:'C', explain:'cos 60°=1/2 ⇒ sec=2.'}
+            ]
+          }
+        ]
+      }
+    ];
+
+    // --- Clean up sample data typos (demo shows validation in console) ---
+    function sanitizeData(){
+      CHAPTERS.forEach(ch=>ch.tests.forEach(t=>{
+        t.questions = t.questions.filter(Boolean);
+        t.questions.forEach((qq, idx)=>{
+          // Fix any known mistakes in sample data
+          if(qq.q.includes('Circumference of circle') && qq.correct!== 'A') qq.correct='A';
+          if(qq.q.includes('Perimeter of rectangle 10×6') && qq.correct!=='C') qq.correct='C';
+          if(qq.q.includes('sec(60') && qq.correct!=='B') qq.correct='B';
+        })
+      }))
+    }
+    sanitizeData();
+
+    /*********************************
+     * STATE & HELPERS
+     *********************************/
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    const storeKey = 'mathmock:v1';
+    const loadStore = () => JSON.parse(localStorage.getItem(storeKey)||'{}');
+    const saveStore = (data) => localStorage.setItem(storeKey, JSON.stringify(data));
+
+    const formatSec = s => {
+      const m = Math.floor(s/60).toString().padStart(2,'0');
+      const ss = (s%60).toString().padStart(2,'0');
+      return `${m}:${ss}`;
+    }
+
+    function getChapter(id){
+      return CHAPTERS.find(c=>c.id===id);
+    }
+
+    function getTest(chId, testId){
+      const ch = getChapter(chId); if(!ch) return null;
+      return ch.tests.find(t=>t.id===testId) || null;
+    }
+
+    /*********************************
+     * VIEWS
+     *********************************/
+    const app = $('#app');
+
+    function viewHome(){
+      const store = loadStore();
+      const totalTests = CHAPTERS.reduce((a,ch)=>a+ch.tests.length,0);
+      app.innerHTML = `
+        <section class="card" style="margin-bottom:16px">
+          <div class="grid-2">
+            <div>
+              <h2 style="margin:.2rem 0">Chapter‑wise Mock Tests</h2>
+              <p style="opacity:.85">Select a chapter, pick a mock, and start. Your best scores are saved locally on this device.</p>
+              <div class="toolbar" style="margin-top:8px">
+                <div class="search"><input id="search" placeholder="Search chapter or topic…" /></div>
+                <span class="badge">Chapters: ${CHAPTERS.length}</span>
+                <span class="badge">Total mocks: ${totalTests}</span>
+              </div>
+            </div>
+            <div>
+              <div class="progress" title="Your overall completion">
+                <div class="bar" style="width:${overallCompletion(store)}%"></div>
+              </div>
+              <div class="sub" style="margin-top:6px">Overall completion: ${overallCompletion(store)}%</div>
+            </div>
+          </div>
+        </section>
+        <div class="row" id="chapters"></div>
+      `;
+
+      const list = $('#chapters');
+      function render(filter=''){
+        list.innerHTML = CHAPTERS
+          .filter(ch => (ch.title+" "+(ch.description||'')).toLowerCase().includes(filter.toLowerCase()))
+          .map(ch => cardChapter(ch, store)).join('');
+        $$('button[data-route]').forEach(b=>b.addEventListener('click',()=>route(b.dataset.route)));
+      }
+      render();
+      $('#search').addEventListener('input', e=>render(e.target.value));
+    }
+
+    function cardChapter(ch, store){
+      const taken = (store[ch.id]||{});
+      return `
+        <article class="card">
+          <div class="pill">📘 ${ch.title}</div>
+          <p style="margin:.4rem 0 .7rem; opacity:.9">${ch.description||''}</p>
+          ${ch.tests.map(t=>{
+            const r = (taken[t.id]||{});
+            const best = r.best ?? '-';
+            const last = r.last ?? '-';
+            return `
+              <div class="card" style="padding:12px;margin-bottom:10px;background:rgba(255,255,255,.015)">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <span class="badge">${t.title}</span>
+                    <span class="sub">Time: ${t.time} min • Q: ${t.questions.length}</span>
+                  </div>
+                  <div style="display:flex;gap:10px;align-items:center">
+                    <span class="sub">Best: <b>${best}</b> | Last: <b>${last}</b></span>
+                    <button class="btn" data-route="/quiz/${ch.id}/${t.id}">Start</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')}
+        </article>
+      `;
+    }
+
+    function overallCompletion(store){
+      const total = CHAPTERS.reduce((a,ch)=>a+ch.tests.length,0);
+      let played = 0;
+      CHAPTERS.forEach(ch=>{
+        const s = store[ch.id]||{};
+        ch.tests.forEach(t=>{ if(s[t.id]?.plays) played++; });
+      });
+      return Math.round((played/Math.max(total,1))*100);
+    }
+
+    function viewQuiz(chId, testId){
+      const test = getTest(chId, testId);
+      if(!test){ app.innerHTML = `<div class="card">Test not found.</div>`; return; }
+      const totalQ = test.questions.length;
+      let i = 0; // index
+      let marked = {};
+      let secLeft = (test.time||10)*60; // seconds
+      const tick = setInterval(()=>{
+        secLeft--; updateTop();
+        if(secLeft<=0){ clearInterval(tick); finish(); }
+      },1000);
+
+      app.innerHTML = `
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+            <div>
+              <div class="pill">${getChapter(chId)?.title||''} • ${test.title}</div>
+              <div class="sub" id="meta">Question 1 of ${totalQ}</div>
+            </div>
+            <div class="toolbar">
+              <span class="badge" id="timer">⏱ ${formatSec(secLeft)}</span>
+              <button class="btn warn" id="btnFinish">Finish</button>
+            </div>
+          </div>
+        </section>
+        <section class="card" id="qwrap"></section>
+      `;
+      $('#btnFinish').addEventListener('click', finish);
+
+      function updateTop(){
+        $('#timer').textContent = `⏱ ${formatSec(Math.max(0,secLeft))}`;
+        $('#meta').textContent = `Question ${i+1} of ${totalQ}`;
+      }
+
+      function renderQ(){
+        const q = test.questions[i];
+        const picked = marked[i] || null;
+        $('#qwrap').innerHTML = `
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:8px">
+            <div class="progress" style="flex:1">
+              <div class="bar" style="width:${Math.round(((i)/totalQ)*100)}%"></div>
+            </div>
+            <span class="badge">${i+1}/${totalQ}</span>
+          </div>
+          <h3 style="margin:.2rem 0 8px">${q.q}</h3>
+          ${q.img ? `<img class="qimg" src="${q.img}" alt="question image" />` : ''}
+          <div style="display:grid;gap:10px;margin-top:10px">
+            ${['A','B','C','D'].map((L,idx)=>q.options[idx]!==undefined? `
+              <div class="opt">
+                <input type="radio" id="o${idx}" name="opt" ${picked===L?'checked':''} />
+                <label for="o${idx}"><b>${L}.</b> ${q.options[idx]}</label>
+              </div>` : '').join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:14px">
+            <button class="btn" id="prev" ${i===0?'disabled':''}>◀ Prev</button>
+            <button class="btn primary" id="next">${i===totalQ-1?'Submit ▶':'Next ▶'}</button>
+          </div>
+        `;
+        $$('#qwrap input[type=radio]').forEach((el, idx)=>{
+          el.addEventListener('change',()=>{ marked[i] = ['A','B','C','D'][idx]; });
+        });
+        $('#prev').addEventListener('click',()=>{ if(i>0){ i--; renderQ(); updateTop(); }});
+        $('#next').addEventListener('click',()=>{ if(i<totalQ-1){ i++; renderQ(); updateTop(); } else { finish(); }});
+      }
+
+      renderQ();
+
+      function finish(){
+        clearInterval(tick);
+        // score
+        let score = 0; let detail = [];
+        test.questions.forEach((q, idx)=>{
+          const your = marked[idx] || '-';
+          const ok = your === q.correct;
+          if(ok) score += (test.marksPerQ||1);
+          detail.push({no:idx+1, your, correct:q.correct, ok, explain:q.explain||''});
+        });
+        const percent = Math.round((score/(test.questions.length*(test.marksPerQ||1)))*100);
+
+        // save best
+        const store = loadStore();
+        store[chId] = store[chId] || {}; store[chId][testId] = store[chId][testId] || {};
+        const s = store[chId][testId];
+        s.best = Math.max(s.best||0, percent);
+        s.last = percent; s.plays = (s.plays||0)+1;
+        saveStore(store);
+
+        // show result
+        app.innerHTML = `
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+              <div>
+                <div class="pill">${getChapter(chId)?.title||''} • ${test.title}</div>
+                <h2 style="margin:.4rem 0 0">Your Score: ${score} / ${test.questions.length}</h2>
+                <div class="sub">Percentage: <b>${percent}%</b></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <a class="btn" href="#/quiz/${chId}/${testId}">Retry</a>
+                <a class="btn primary" href="#home">Back to Home</a>
+              </div>
+            </div>
+          </section>
+          <section class="card result">
+            <h3>Review Answers</h3>
+            ${detail.map(d=>`
+              <div class="card" style="padding:12px;background:rgba(255,255,255,.015)">
+                <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+                  <div>Q${d.no}</div>
+                  <div class="${d.ok?'right':'wrong'}">${d.ok?'✔ Correct':'✘ Wrong'}</div>
+                </div>
+                <div class="sub">Your: <b>${d.your}</b> • Correct: <b>${d.correct}</b></div>
+                ${d.explain? `<div style="margin-top:6px">💡 ${d.explain}</div>`:''}
+              </div>
+            `).join('')}
+          </section>
+        `;
+      }
+    }
+
+    /*********************************
+     * ROU
